@@ -71,7 +71,7 @@
         },
         {
           "label": "󰒓",
-          "command": "sh -c 'swaync-client -cp; exec \"$HOME/.config/hypr/settings.sh\"'"
+          "command": "sh -c 'swaync-client -cp; exec aco-settings'"
         },
         {
           "label": "󰌾",
