@@ -6,7 +6,7 @@ pkgdesc='Notifications and control centre (swaync) in the ACO theme'
 arch=('any')
 url='https://github.com/Akademie-Olympia/aco-arch-dotfiles'
 license=('LicenseRef-arch-dotfiles-bundle')
-depends=('aco-arch-dotfiles-core>=0.3.0' 'aco-arch-dotfiles-aco-theme' 'swaync' 'libnotify')
+depends=('aco-arch-dotfiles-core>=0.3.0' 'aco-arch-dotfiles-aco-theme' 'swaync' 'libnotify' 'jq' 'systemd')
 optdepends=()
 options=('!strip')
 source=('payload.tar.gz')
