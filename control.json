@@ -1,13 +1,13 @@
 {
   "control-center-width": 340,
-  "control-center-height": 400,
+  "control-center-height": 290,
   "fit-to-screen": false,
   "widgets": [
     "buttons-grid",
     "volume",
     "backlight",
-    "mpris",
-    "buttons-grid#actions"
+    "buttons-grid#actions",
+    "mpris"
   ],
   "widget-config": {
     "buttons-grid": {
