@@ -15,7 +15,7 @@
   --text-color: {{text}};
   --text-color-disabled: {{muted}};
   --bg-selected: {{accent}};
-  --border-radius: {{radius}}px;
+  --border-radius: {{radius_large}}px;
   --notification-shadow: 0 4px 18px {{bg:a35}};
 
   --aco-tile: {{surface_alt:a70}};
@@ -24,7 +24,9 @@
   --aco-on-accent: {{on_accent}};
   --aco-subtext: {{subtext}};
   --aco-red: {{red}};
+  --aco-radius: {{radius}}px;
   --aco-radius-small: {{radius_small}}px;
+  --aco-tile-on-hover: {{accent:a85}};
 }
 
 * {

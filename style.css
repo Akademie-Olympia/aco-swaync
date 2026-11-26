@@ -9,9 +9,9 @@
 @import url("../aco/theme/swaync/theme.css");
 
 :root {
-  --font-size-summary: 14px;
+  --font-size-summary: 13px;
   --font-size-body: 13px;
-  --notification-icon-size: 40px;
+  --notification-icon-size: 36px;
 }
 
 /* --- Banners ---------------------------------------------------------------- */
@@ -21,8 +21,9 @@
   padding: 4px 8px;
 }
 
+/* Banners like on a Mac: a rounded, translucent card with the app icon. */
 .notification-row .notification-background .notification {
-  padding: 4px;
+  padding: 6px 4px;
 }
 
 .notification-row .notification-background .notification .notification-default-action .notification-content .text-box .summary {
@@ -56,25 +57,27 @@
   border-radius: 2px;
 }
 
-/* --- Control centre ------------------------------------------------------- */
+/* --- Panels ------------------------------------------------------------------
+ * One stylesheet for both panels (see panel.sh): the compact control centre
+ * (tiles, sliders, media, action row) and the notification centre. */
 
 .control-center {
   padding: 10px;
 }
 
-/* Quick toggles: tiles with icon and name, filled with the accent when on. */
+/* Toggle tiles: icon and name, filled with the accent when on. */
 .widget-buttons-grid {
   padding: 0;
-  margin: 2px 0 6px;
+  margin: 0 0 4px;
   background: transparent;
 }
 
 .widget-buttons-grid flowboxchild > button {
-  min-height: 44px;
+  min-height: 42px;
   margin: 3px;
-  padding: 0 10px;
+  padding: 0 12px;
   border: none;
-  border-radius: var(--border-radius);
+  border-radius: var(--aco-radius);
   background: var(--aco-tile);
   color: var(--text-color);
   font-size: 12px;
@@ -91,12 +94,28 @@
   color: var(--aco-on-accent);
 }
 
-/* Sliders as one card each, like the toggles. */
+.widget-buttons-grid flowboxchild > button.toggle:checked:hover {
+  background: var(--aco-tile-on-hover);
+}
+
+/* Action row at the bottom: round icon buttons. */
+.widget-buttons-grid.actions {
+  margin: 6px 0 0;
+}
+
+.widget-buttons-grid.actions flowboxchild > button {
+  min-height: 38px;
+  padding: 0;
+  border-radius: 999px;
+  font-size: 15px;
+}
+
+/* Sliders as cards, like the tiles. */
 .widget-volume,
 .widget-backlight {
   margin: 3px;
   padding: 6px 12px;
-  border-radius: var(--border-radius);
+  border-radius: var(--aco-radius);
   background: var(--aco-tile);
 }
 
@@ -110,9 +129,9 @@
   margin: 3px;
 }
 
-/* Section header above the notification list. */
+/* Notification centre header. */
 .widget-title {
-  margin: 12px 4px 4px;
+  margin: 4px 4px 2px;
 }
 
 .widget-title > label {
@@ -130,7 +149,16 @@
   color: var(--aco-on-accent);
 }
 
-/* Cards line up with the tiles above; keyboard focus paints no slab. */
+.widget-dnd {
+  margin: 2px 4px 8px;
+  font-size: 13px;
+}
+
+.widget-dnd switch:checked {
+  background: var(--aco-accent);
+}
+
+/* Cards line up with the widgets above; keyboard focus paints no slab. */
 .control-center .notification-row .notification-background {
   padding: 3px;
 }

@@ -33,82 +33,23 @@
   "script-fail-notify": true,
   "text-empty": "Keine Mitteilungen",
   "widgets": [
-    "buttons-grid",
-    "volume",
-    "backlight",
-    "mpris",
     "title",
+    "dnd",
+    "mpris",
     "notifications"
   ],
   "widget-config": {
-    "buttons-grid": {
-      "buttons-per-row": 3,
-      "actions": [
-        {
-          "label": "󰤨   WLAN",
-          "type": "toggle",
-          "command": "$HOME/.config/swaync/toggle.sh wifi set",
-          "update-command": "$HOME/.config/swaync/toggle.sh wifi state"
-        },
-        {
-          "label": "󰂯   Bluetooth",
-          "type": "toggle",
-          "command": "$HOME/.config/swaync/toggle.sh bluetooth set",
-          "update-command": "$HOME/.config/swaync/toggle.sh bluetooth state"
-        },
-        {
-          "label": "󰂛   Nicht stören",
-          "type": "toggle",
-          "command": "$HOME/.config/swaync/toggle.sh dnd set",
-          "update-command": "$HOME/.config/swaync/toggle.sh dnd state"
-        },
-        {
-          "label": "󰍬   Mikrofon",
-          "type": "toggle",
-          "command": "$HOME/.config/swaync/toggle.sh mic set",
-          "update-command": "$HOME/.config/swaync/toggle.sh mic state"
-        },
-        {
-          "label": "󰖔   Dunkel",
-          "type": "toggle",
-          "command": "$HOME/.config/swaync/toggle.sh dark set",
-          "update-command": "$HOME/.config/swaync/toggle.sh dark state"
-        },
-        {
-          "label": "󰂵   Transparenz",
-          "type": "toggle",
-          "command": "$HOME/.config/swaync/toggle.sh transparency set",
-          "update-command": "$HOME/.config/swaync/toggle.sh transparency state"
-        },
-        {
-          "label": "󰌾   Sperren",
-          "command": "sh -c 'swaync-client -cp; exec hyprlock'"
-        },
-        {
-          "label": "󰒓   Einstellungen",
-          "command": "sh -c 'swaync-client -cp; exec \"$HOME/.config/hypr/settings.sh\"'"
-        },
-        {
-          "label": "󰐥   Ausschalten",
-          "command": "sh -c 'swaync-client -cp; exec \"$HOME/.config/hypr/powermenu.sh\"'"
-        }
-      ]
-    },
-    "volume": {
-      "label": "󰕾",
-      "show-per-app": false
-    },
-    "backlight": {
-      "label": "󰃟"
-    },
-    "mpris": {
-      "show-album-art": "when-available",
-      "autohide": true
-    },
     "title": {
       "text": "Mitteilungen",
       "clear-all-button": true,
       "button-text": "Alle löschen"
+    },
+    "dnd": {
+      "text": "Nicht stören"
+    },
+    "mpris": {
+      "show-album-art": "when-available",
+      "autohide": true
     },
     "notifications": {
       "vexpand": true

@@ -3,17 +3,25 @@
 Notifications and a control centre for the ACO Hyprland desktop, using
 [SwayNotificationCenter](https://github.com/ErikReider/SwayNotificationCenter).
 
-- **Banners** at the top right below the bar; critical ones stay until dismissed.
-- **Control centre** (bell or clock in the bar, `Super + U`): quick toggles for WLAN, Bluetooth, *Nicht stören*,
-  microphone, dark mode and transparency, buttons for lock, settings and power off, sliders for volume and
-  brightness, media controls and the notification history. The toggles run `toggle.sh <name> state|set`; a missing
-  tool simply reads as "off".
-- Volume and brightness feedback from the laptop keys appears as a short banner with a bar and is not kept in the
-  history.
-- Starts on demand through D-Bus when the first notification arrives; no autostart or extra service is enabled.
+Two panels, as on a Mac:
 
-Package: `aco-arch-dotfiles-swaync`. Entry points: `~/.config/swaync/config.json` (behaviour, position, sizes, widgets)
-and `~/.config/swaync/style.css` (appearance).
+- **Control centre** (switch icon in the bar, `Super + A`): a compact panel below the bar with toggles for WLAN,
+  Bluetooth, *Nicht stören*, microphone, dark mode and transparency, sliders for volume and brightness, media
+  controls and a row of round buttons (screenshot, settings, lock, power off). New notifications appear below it.
+- **Notification centre** (clock or bell in the bar, `Super + U`): the full-height side panel with every
+  notification, *Nicht stören* and media.
+- **Banners** at the top right below the bar, rounded and translucent; critical ones stay until dismissed. Volume
+  and brightness feedback from the laptop keys appears as a short banner with a bar and is not kept in the history.
+
+swaync itself has one panel, so `panel.sh` renders its config to `$XDG_RUNTIME_DIR/aco-swaync/config.json`:
+`config.json` alone for the notification centre, merged with `control.json` for the control centre. Switching
+reloads swaync and keeps the history. `panel.sh setup` (run by Hyprland at login) installs the systemd drop-in
+`~/.config/systemd/user/swaync.service.d/aco-panels.conf`, so swaync always starts with that file; it still starts
+on demand through D-Bus and no service is enabled. The toggles run `toggle.sh <name> state|set`; a missing tool
+simply reads as "off".
+
+Package: `aco-arch-dotfiles-swaync`. Entry points: `~/.config/swaync/config.json` (behaviour, banners, notification centre), `control.json`
+(control centre) and `style.css` (appearance of both).
 
 ### Theme and customisation
 
