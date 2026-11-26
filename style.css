@@ -1,8 +1,8 @@
 /* ============================================================================
  * SWAYNC - ACO notifications and control centre
  * The upstream stylesheet provides every rule; aco-theme overrides its
- * variables (colours, rounding, shadow, font) in the second import.
- * Everything below is ours: change any rule here, it wins over both imports.
+ * variables and adds the --aco-* colours in the second import. Everything
+ * below is layout and wins over both imports.
  * Reload: swaync-client --reload-css
  * ============================================================================ */
 @import url("/etc/xdg/swaync/style.css");
@@ -11,8 +11,10 @@
 :root {
   --font-size-summary: 14px;
   --font-size-body: 13px;
-  --notification-icon-size: 44px;
+  --notification-icon-size: 40px;
 }
+
+/* --- Banners ---------------------------------------------------------------- */
 
 /* Floating banners sit below the bar with a little air around them. */
 .floating-notifications .notification-row {
@@ -29,12 +31,88 @@
 
 .notification-row .notification-background .notification .notification-default-action .notification-content .text-box .time {
   font-weight: 400;
-  opacity: 0.7;
+  color: var(--aco-subtext);
 }
 
-/* Control centre: one quiet panel, widgets as cards. */
+/* Critical: a red outline on the card itself, never on the whole row. */
+.notification-row .notification-background .notification.critical {
+  border: 1px solid var(--aco-red);
+}
+
+/* Progress hints (volume/brightness OSD) as a thin accent line. */
+.notification-row .notification-background .notification .notification-default-action .notification-content progressbar {
+  margin-top: 6px;
+  min-height: 4px;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content progressbar progress {
+  min-height: 4px;
+  border-radius: 2px;
+  background: var(--aco-accent);
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content progressbar trough {
+  min-height: 4px;
+  border-radius: 2px;
+}
+
+/* --- Control centre ------------------------------------------------------- */
+
 .control-center {
-  padding: 6px;
+  padding: 10px;
+}
+
+/* Quick toggles: tiles with icon and name, filled with the accent when on. */
+.widget-buttons-grid {
+  padding: 0;
+  margin: 2px 0 6px;
+  background: transparent;
+}
+
+.widget-buttons-grid flowboxchild > button {
+  min-height: 44px;
+  margin: 3px;
+  padding: 0 10px;
+  border: none;
+  border-radius: var(--border-radius);
+  background: var(--aco-tile);
+  color: var(--text-color);
+  font-size: 12px;
+  font-weight: 500;
+  transition: background 120ms ease-out;
+}
+
+.widget-buttons-grid flowboxchild > button:hover {
+  background: var(--aco-tile-hover);
+}
+
+.widget-buttons-grid flowboxchild > button.toggle:checked {
+  background: var(--aco-accent);
+  color: var(--aco-on-accent);
+}
+
+/* Sliders as one card each, like the toggles. */
+.widget-volume,
+.widget-backlight {
+  margin: 3px;
+  padding: 6px 12px;
+  border-radius: var(--border-radius);
+  background: var(--aco-tile);
+}
+
+.widget-volume > box > label,
+.widget-backlight > label {
+  min-width: 22px;
+  font-size: 15px;
+}
+
+.widget-mpris {
+  margin: 3px;
+}
+
+/* Section header above the notification list. */
+.widget-title {
+  margin: 12px 4px 4px;
 }
 
 .widget-title > label {
@@ -44,12 +122,20 @@
 
 .widget-title > button {
   padding: 2px 10px;
+  border-radius: var(--aco-radius-small);
 }
 
-.widget-volume,
-.widget-backlight {
-  margin: 4px 8px;
-  padding: 4px 10px;
-  border-radius: var(--border-radius);
-  background: rgba(var(--noti-bg), 0.6);
+.widget-title > button:hover {
+  background: var(--aco-accent);
+  color: var(--aco-on-accent);
+}
+
+/* Cards line up with the tiles above; keyboard focus paints no slab. */
+.control-center .notification-row .notification-background {
+  padding: 3px;
+}
+
+.control-center .notification-row:focus,
+.control-center .notification-row:hover {
+  background: transparent;
 }
