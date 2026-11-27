@@ -64,6 +64,11 @@ render() {
         notifications) cp "$config_dir/config.json" "$tmp" ;;
         *) rm -f "$tmp"; echo "panel.sh: unknown panel '$panel'" >&2; exit 2 ;;
     esac
+    # Focus mode rules (aco-focus) join the notification-visibility rules.
+    if [[ -f $runtime_dir/focus.json ]]; then
+        jq -s '.[0] * {"notification-visibility": ((.[0]["notification-visibility"] // {}) + .[1])}' \
+            "$tmp" "$runtime_dir/focus.json" >"$tmp.focus" && mv -f "$tmp.focus" "$tmp"
+    fi
     mv -f "$tmp" "$runtime_config"
     {
         printf '@import url("file://%s/style.css");\n' "$config_dir"
@@ -83,6 +88,8 @@ setup() {
         "ExecStartPre=%h/.config/swaync/panel.sh render" \
         "ExecStart=" \
         "ExecStart=/usr/bin/swaync -c %t/aco-swaync/config.json -s %t/aco-swaync/style.css")
+    # The focus mode survives a restart: its rules live in the runtime folder.
+    "$config_dir/focus.sh" restore >/dev/null 2>&1 || true
     render notifications
     [[ -f $dropin && $(<"$dropin") == "$wanted" ]] && return 0
     mkdir -p "${dropin%/*}"

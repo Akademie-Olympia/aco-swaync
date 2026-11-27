@@ -37,3 +37,31 @@ Your own changes in the activated user copy survive synchronisation; new differi
 
 Dependencies: swaync, libnotify (`notify-send`), aco-theme. The toggles use NetworkManager, bluez-utils and
 wireplumber when present. Details: [PACKAGING.md](PACKAGING.md). [MIT licence](LICENSE).
+
+## Focus modes (`aco-focus`)
+
+Like Focus on a Mac: a mode decides which notifications still appear as banners; the rest go quietly into the
+notification centre. Critical notifications and alarms always get through.
+
+| Mode | Behaviour |
+| --- | --- |
+| Nicht stören (`dnd`) | no banners at all |
+| Arbeiten (`work`) | only the listed apps (mail, chat, clock) show banners |
+| Schlafen (`sleep`) | no banners; can be scheduled, e.g. 22:30–07:00 |
+| Lesen (`read`) | only the clock |
+
+```bash
+aco-focus set work --for 2h        # or --until 18:00; without either it stays on
+aco-focus off
+aco-focus status --json            # used by the bar menu (aco-panel), settings and the bar symbol
+aco-focus list --json
+aco-focus schedules                # (re)write user timers for modes with "schedule = HH:MM-HH:MM"
+```
+
+Built-in modes: `focus.conf`; own modes and changes: `~/.config/aco/focus.conf` (same INI format; a section with the
+same id overrides a built-in one, `hidden = true` hides it). How it works: a mode with `silent = true` uses swaync's
+*Nicht stören*; otherwise `aco-focus` writes `notification-visibility` rules (low and normal urgency of all apps not in
+`allow` are muted) to `$XDG_RUNTIME_DIR/aco-swaync/focus.json`, which `panel.sh render` merges into the runtime
+config before reloading swaync. A timed mode ends through a transient systemd user timer; the mode is saved in
+`~/.local/state/aco/focus` and restored at login (`panel.sh setup`). The bar symbol refreshes on signal 9.
+
