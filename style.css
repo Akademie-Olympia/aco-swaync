@@ -125,8 +125,14 @@
   font-size: 15px;
 }
 
-.widget-mpris {
+/* The media card darkens the cover behind it, so its text is always light. */
+.widget-mpris .widget-mpris-player {
   margin: 3px;
+}
+
+.widget-mpris .widget-mpris-player .mpris-overlay label,
+.widget-mpris .widget-mpris-player .mpris-overlay button {
+  color: var(--aco-on-media);
 }
 
 /* Notification centre header. */
