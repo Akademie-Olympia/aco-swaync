@@ -27,6 +27,7 @@
   --aco-radius: {{radius}}px;
   --aco-radius-small: {{radius_small}}px;
   --aco-tile-on-hover: {{accent:a85}};
+  --aco-on-media: {{bar_light_fg}};
 }
 
 * {

@@ -26,7 +26,7 @@ runtime_config=$runtime_dir/config.json
 runtime_style=$runtime_dir/style.css
 # Height of the optional rows of the control centre, in px (see style.css).
 backlight_row=54
-media_row=128
+media_row=206
 state_file=$runtime_dir/panel
 dropin=${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user/swaync.service.d/aco-panels.conf
 
