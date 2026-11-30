@@ -16,11 +16,11 @@
 # changes in ~/.config/aco/focus.conf (same INI format, same section id
 # overrides a built-in one; "hidden = true" hides it):
 #   [work]
-#   label = Arbeiten
+#   label = Work
 #   icon = computer-symbolic          (GTK icon name, for aco-panel/settings)
 #   glyph = 󰃖                        (Nerd Font symbol, for the bar)
 #   allow = thunderbird, slack        (app names that still show banners)
-#   silent = false                    (true: no banners at all, like "Nicht stören")
+#   silent = false                    (true: no banners at all, like Do Not Disturb)
 #   schedule = 08:00-17:00            (optional, with days = mo,di,mi,do,fr)
 # ============================================================================
 set -euo pipefail
@@ -196,7 +196,7 @@ cmd_off() {
 status_json() {
     read_state
     if [[ $current == off ]]; then
-        jq -n '{mode: "off", label: "Aus", icon: "", glyph: "", until: null}'
+        jq -n '{mode: "off", label: "Off", icon: "", glyph: "", until: null}'
         return
     fi
     local line
@@ -221,14 +221,14 @@ list_json() {
 waybar_json() {
     read_state
     if [[ $current == off ]]; then
-        jq -cn '{text: "", class: "off", tooltip: "Kein Fokus"}'
+        jq -cn '{text: "", class: "off", tooltip: "No focus"}'
         return
     fi
     local line label glyph tip
     line=$(mode_line "$current")
     label=$(cut -f2 <<<"$line") glyph=$(cut -f4 <<<"$line")
-    tip="Fokus: $label"
-    ((until > 0)) && tip+=" bis $(date -d "@$until" +%H:%M)"
+    tip="Focus: $label"
+    ((until > 0)) && tip+=" until $(date -d "@$until" +%H:%M)"
     jq -cn --arg text "${glyph:-󰂛}" --arg tip "$tip" --arg class "$current" '{text: $text, class: $class, tooltip: $tip}'
 }
 

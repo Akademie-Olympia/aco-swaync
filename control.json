@@ -14,7 +14,7 @@
       "buttons-per-row": 2,
       "actions": [
         {
-          "label": "󰤨   WLAN",
+          "label": "󰤨   Wi-Fi",
           "type": "toggle",
           "command": "$HOME/.config/swaync/toggle.sh wifi set",
           "update-command": "$HOME/.config/swaync/toggle.sh wifi state"
@@ -26,25 +26,23 @@
           "update-command": "$HOME/.config/swaync/toggle.sh bluetooth state"
         },
         {
-          "label": "󰂛   Nicht stören",
-          "type": "toggle",
-          "command": "$HOME/.config/swaync/toggle.sh dnd set",
-          "update-command": "$HOME/.config/swaync/toggle.sh dnd state"
+          "label": "󰂛   Focus",
+          "command": "sh -c 'swaync-client -cp; exec aco-panel focus'"
         },
         {
-          "label": "󰍬   Mikrofon",
+          "label": "󰍬   Microphone",
           "type": "toggle",
           "command": "$HOME/.config/swaync/toggle.sh mic set",
           "update-command": "$HOME/.config/swaync/toggle.sh mic state"
         },
         {
-          "label": "󰖔   Dunkel",
+          "label": "󰖔   Dark",
           "type": "toggle",
           "command": "$HOME/.config/swaync/toggle.sh dark set",
           "update-command": "$HOME/.config/swaync/toggle.sh dark state"
         },
         {
-          "label": "󰂵   Transparenz",
+          "label": "󰂵   Transparency",
           "type": "toggle",
           "command": "$HOME/.config/swaync/toggle.sh transparency set",
           "update-command": "$HOME/.config/swaync/toggle.sh transparency state"

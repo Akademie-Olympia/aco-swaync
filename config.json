@@ -40,12 +40,12 @@
   ],
   "widget-config": {
     "title": {
-      "text": "Mitteilungen",
+      "text": "Notifications",
       "clear-all-button": true,
-      "button-text": "Alle löschen"
+      "button-text": "Clear all"
     },
     "dnd": {
-      "text": "Nicht stören"
+      "text": "Do Not Disturb"
     },
     "mpris": {
       "show-album-art": "when-available",
@@ -57,7 +57,7 @@
   },
   "notification-visibility": {
     "aco-osd": {
-      "app-name": "^Lautstärke und Helligkeit$",
+      "app-name": "^Volume and brightness$",
       "state": "transient",
       "override-urgency": "low"
     }

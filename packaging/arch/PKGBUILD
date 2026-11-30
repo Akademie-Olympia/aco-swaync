@@ -1,6 +1,6 @@
 # Package-local recipe. Stage checksummed sources with packaging/arch/build.sh.
 pkgname=aco-arch-dotfiles-swaync
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc='Notifications and control centre (swaync) in the ACO theme'
 arch=('any')

@@ -102,6 +102,8 @@ setup() {
 # Open the requested panel; the same one again toggles it closed.
 show() {
     local panel=$1 current
+    # One menu at a time: close an open bar menu (aco-panel), if one runs.
+    if pgrep -x aco-panel >/dev/null 2>&1; then aco-panel --close >/dev/null 2>&1 || true; fi
     current=$(cat "$state_file" 2>/dev/null || true)
     if [[ $current == "$panel" ]]; then
         swaync-client -t -sw >/dev/null
