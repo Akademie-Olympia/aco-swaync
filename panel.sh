@@ -103,7 +103,9 @@ setup() {
 show() {
     local panel=$1 current
     # One menu at a time: close an open bar menu (aco-panel), if one runs.
-    if pgrep -x aco-panel >/dev/null 2>&1; then aco-panel --close >/dev/null 2>&1 || true; fi
+    # (over D-Bus: no new program starts; nothing happens when none runs)
+    busctl --user call org.aco.Panel /org/aco/Panel org.freedesktop.Application \
+        ActivateAction 'sava{sv}' close 0 0 >/dev/null 2>&1 || true
     current=$(cat "$state_file" 2>/dev/null || true)
     if [[ $current == "$panel" ]]; then
         swaync-client -t -sw >/dev/null

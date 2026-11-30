@@ -27,7 +27,7 @@
         },
         {
           "label": "󰂛   Focus",
-          "command": "sh -c 'swaync-client -cp; exec aco-panel focus'"
+          "command": "sh -c 'swaync-client -cp; exec aco-panel-open focus'"
         },
         {
           "label": "󰍬   Microphone",
